@@ -12,10 +12,10 @@ This manual shows how to build a cast sender application for iOS using the Orang
 #### Orange OCast SDK
 The Orange OCast SDK provides all API methods to implement cast applications. A full Ocast API description is published at [https://orange-opensource.github.io/OCast-iOS/](https://orange-opensource.github.io/OCast-iOS/). Both Objective C and Swift applications may use the Orange OCast SDK.
 
-####Example
+#### Example
 The **Example** software is provided as an easy to follow sample code that demonstrates the main steps to build your own cast application. In order to have the Example application work, you'll either need a stick or our simulator [(see OCast-DongleTV-JS for more details)] (https://github.com/Orange-OpenSource/OCast-DongleTV-JS).
 
-####Contents
+#### Contents
 This manual covers the details of the typical execution flow for a cast application:
 
 - Driver configuration
@@ -24,7 +24,7 @@ This manual covers the details of the typical execution flow for a cast applicat
 - Launch application
 - Handle Media channel
 
-##Driver configuration
+## Driver configuration
 The OCast software comes with a default driver configuration. The default driver is referenced as **Reference driver**. It allows the cast application to connect to the default web application running on an Orange compatible stick or on the simulator.
 
 If the cast application needs to connect to another piece of hardware then a new driver needs to be written.
@@ -43,7 +43,7 @@ if !DeviceManager.registerDriver(forName: ReferenceDriver.manufacturer) {
 }
 ```
 
-##Scan for devices
+## Scan for devices
 In this step, the sender application searches the WiFi network for cast receiver devices such as the Orange sticks, our simulator or any other compatible devices. This involves defining the type of device, instantiating a device discovery controller and starting the scan. As devices are discovered, the discovery controller notifies the application via the `DeviceDiscoveryProtocol` protocol.
 
 #### Type of device
@@ -82,7 +82,7 @@ func onDeviceRemoved(from deviceDiscovery: DeviceDiscovery, forDevice device: De
 ```    
 
 
-##Select device
+## Select device
 Once the user has selected a device, you can connect to it. Start by creating a device manager and give it the selected device. This device manager is used to get an application controller which provides means to control the web application available on the device. A web application is referenced by a string based name. For instance, the web application available on the simulator is set to **"Orange-DefaultReceiver-DEV"**.
 
 ```    
@@ -117,7 +117,7 @@ class MainVC: UIViewController, DeviceDiscoveryProtocol, DeviceManagerProtocol {
  
 ```    
 
-##Launch application
+## Launch application
 
 We now have an **applicationController** for the web application available on the device. The next step is to start this application. Note that there are cases where this web application is already running on the stick. Depending on the current application use case, you may want to simply join this application or to restart it from scratch.
 
@@ -147,12 +147,12 @@ Here is how to start a wab application from scratch:
 ```
 
 
-##Handle Media channel
+## Handle Media channel
 Media channels provide the means by which your sender application controls the playback on the receiver. You can also define custom channels to send custom messages to the receiver. Each type of channel is defined by a `service`.
 
 **Warning:** The maximum payload size you may send over to the stick is limited to **4096** bytes.
 
-####Media control channel
+#### Media control channel
 The media control channel plays, pauses, seeks, and stops the media on a receiver application. The media channel service is set to `org.ocast.media`. This name is reserved and must not be used for custom channel naming.
 
 To use a media channel you must create an instance of a `MediaController` thanks to the `ApplicationController`. 
@@ -164,7 +164,7 @@ Here is how:
 After you created the mediaController, you can benfit from the default media commands such as play, pause and stop. See `MediaController` object for more details.
 
 
-####Custom channel
+#### Custom channel
 A cast application may need to send commands that are not available thru the media control channel. In this case it needs to create a custom channel that conforms to the  `DataStreamable` protocol and that is identified by a specific `service`. The web application available on the simulator provides a basic custom channel named `org.ocast.custom`. 
 
 **Note:** The message sent over a custom channel must be in the form of a **`[String : Any]`** dictionary. Received custom messages match the same type.
@@ -229,7 +229,7 @@ You're now all set and you can use the specific CustomStream methods to control 
 
 
 
-##The Example sample code
+## The Example sample code
 
 The Example project aims at demonstrating the basic instruction set of the Orange OCast SDK to help you get started.
 
@@ -258,7 +258,7 @@ Here are the main functionalities of the Example project:
 The Example sample code brings you one implementation per programming language: one for Swift (See OcastExample-Swift target) and one for Obejctive-C (See OCastExample-ObjC target). Eventhough the Swift implementation of the Exampel project shows a more extensive usage of the OCast API, there is no API usage limitation for a standard Objectice-C application.
 
 
-##OpenSource libraries
+## OpenSource libraries
 The OCast SDK uses the following open source libraries:
 
 - CocoaAsyncSocket: https://github.com/robbiehanson/CocoaAsyncSocket
