@@ -9,7 +9,7 @@
 This manual shows how to build a cast sender application for iOS using the Orange OCast SDK for iOS. The API exposed by the Orange OCast SDK is further referenced as **OCast API** in this document. All sample codes in this manual are shown in **Swift** for convenience.
 
 
-### Orange OCast SDK
+#### Orange OCast SDK
 The Orange OCast SDK provides all API methods to implement cast applications. A full Ocast API description is published at [https://orange-opensource.github.io/OCast-iOS/](https://orange-opensource.github.io/OCast-iOS/). Both Objective C and Swift applications may use the Orange OCast SDK.
 
 ####Example
