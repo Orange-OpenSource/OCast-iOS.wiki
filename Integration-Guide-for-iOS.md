@@ -1,6 +1,6 @@
 > Building an application using the Orange iOS opensource OCast SDK
 > 
-> V 0.1.0, October 2017
+> V 0.2.0, November 2017
 > 
 
 ## Introduction
@@ -31,15 +31,15 @@ Should you need to write such a driver, please refer to our Driver Implementatio
 
 #### Driver registration
 A driver needs to be registered for the SDK to know how to communicate with a stick or the simulator.
-A driver is referenced by a string based name. This name must match the manufacturer's name provided in the DIAL discovery process.
+A driver is referenced by a string based name. This name must match the manufacturer's name provided in the DIAL discovery process. You also need to specify the factory instance that is in charge of building the driver instance.
 
 Here is how to register the **Reference Driver**:
 
 
 ```
-if !DeviceManager.registerDriver(forName: ReferenceDriver.manufacturer) {
-	return
-}
+        if !DeviceManager.registerDriver(forName: ReferenceDriver.manufacturer, factory: ReferenceDriverFactory.sharedInstance) {
+            return
+        }
 ```
 
 ## Scan for devices
