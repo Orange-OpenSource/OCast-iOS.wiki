@@ -251,7 +251,7 @@ Here are the main functionalities of the Example project:
 - Custom messages handling
 ```
 
-The Example sample code brings you one implementation per programming language: one for Swift (See OcastExample-Swift target) and one for Obejctive-C (See OCastExample-ObjC target). Eventhough the Swift implementation of the Exampel project shows a more extensive usage of the OCast API, there is no API usage limitation for a standard Objectice-C application.
+The Example sample code brings you one implementation per programming language: one for Swift (See OcastExample-Swift target) and one for Objective-C (See OCastExample-ObjC target). Eventhough the Swift implementation of the Example project shows a more extensive usage of the OCast API, there is no API usage limitation for a standard Objective-C application.
 
 
 ## OpenSource libraries
