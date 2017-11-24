@@ -135,9 +135,6 @@ Here is how to start a wab application from scratch:
        },
                         
        onError: { error in
-       	// The web application is not running on stick. 
-       	// You may want to use a start() after getting this error.
-       	
        		print("-> Web application FAILED to start.")
        }
     )
