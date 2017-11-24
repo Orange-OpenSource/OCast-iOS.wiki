@@ -37,9 +37,9 @@ Here is how to register the **Reference Driver**:
 
 
 ```
-        if !DeviceManager.registerDriver(forName: ReferenceDriver.manufacturer, factory: ReferenceDriverFactory.sharedInstance) {
+   if !DeviceManager.registerDriver(forName: ReferenceDriver.manufacturer, factory: ReferenceDriverFactory.sharedInstance) {
             return
-        }
+   }
 ```
 
 ## Scan for devices
