@@ -24,7 +24,11 @@ This manual covers the details of the typical execution flow for a cast applicat
 - Handle Media channel
 
 ## Driver configuration
-The OCast software comes with a default driver configuration. The default driver is referenced as **Reference driver**. It allows the cast application to connect to the default web application running on an Orange compatible stick or on the simulator.
+The OCast software comes without driver configuration.  However, a default driver is available for you to download. [(see OCastReferenceDriver-iOS for more details)] (https://github.com/Orange-OpenSource/OCastReferenceDriver-iOS).
+
+This default driver is referenced as **Reference driver**. It allows the cast application to connect to the default web application running on an Orange compatible stick or on the simulator.
+
+To use this driver just add `pod 'OCastReferenceDriver'` in your podfile.
 
 If the cast application needs to connect to another piece of hardware then a new driver needs to be written.
 Should you need to write such a driver, please refer to our Driver Implementation Guide (DIG) for more details.
