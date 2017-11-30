@@ -24,7 +24,7 @@ This manual covers the details of the typical execution flow for a cast applicat
 - Handle Media channel
 
 ## Driver configuration
-The OCast software comes without driver configuration.  However, a default driver is available for you to download. [(see OCastReferenceDriver-iOS for more details)] (https://github.com/Orange-OpenSource/OCastReferenceDriver-iOS).
+The OCast software comes without driver configuration.  However, a default driver is available for you to download. See OCastReferenceDriver-iOS for more details at `https://github.com/Orange-OpenSource/OCastReferenceDriver-iOS`.
 
 This default driver is referenced as **Reference driver**. It allows the cast application to connect to the default web application running on an Orange compatible stick or on the simulator.
 
