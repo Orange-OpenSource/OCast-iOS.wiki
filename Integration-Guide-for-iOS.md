@@ -1,6 +1,6 @@
 > Building an application using the Orange iOS opensource OCast SDK
 > 
-> V 0.2.0, November 2017
+> V 1.0.0, April 2018
 > 
 
 ## Introduction
@@ -24,11 +24,8 @@ This manual covers the details of the typical execution flow for a cast applicat
 - Handle Media channel
 
 ## Driver configuration
-The OCast software comes without driver configuration.  However, a default driver is available for you to download. See OCastReferenceDriver-iOS for more details at `https://github.com/Orange-OpenSource/OCastReferenceDriver-iOS`.
-
+The OCast software comes without driver configuration.  However, a reference driver is available in OCast SDK.
 This default driver is referenced as **Reference driver**. It allows the cast application to connect to the default web application running on an Orange compatible stick or on the simulator.
-
-To use this driver just add `pod 'OCastReferenceDriver'` in your podfile.
 
 If the cast application needs to connect to another piece of hardware then a new driver needs to be written.
 Should you need to write such a driver, please refer to our Driver Implementation Guide (DIG) for more details.
@@ -41,13 +38,13 @@ Here is how to register the **Reference Driver**:
 
 
 ```
-   if !DeviceManager.registerDriver(forName: ReferenceDriver.manufacturer, factory: ReferenceDriverFactory.sharedInstance) {
+   if !DeviceManager.registerDriver(forName: ReferenceDriver.manufacturer, factory: ReferenceDriverFactory.shared) {
             return
    }
 ```
 
 ## Scan for devices
-In this step, the sender application searches the WiFi network for cast receiver devices such as the Orange sticks, our simulator or any other compatible devices. This involves defining the type of device, instantiating a device discovery controller and starting the scan. As devices are discovered, the discovery controller notifies the application via the `DeviceDiscoveryProtocol` protocol.
+In this step, the sender application searches the WiFi network for cast receiver devices such as the Orange sticks, our simulator or any other compatible devices. This involves defining the type of device, instantiating a device discovery controller and starting the scan. As devices are discovered, the discovery controller notifies the application via the `DeviceDiscoveryDelegate` protocol.
 
 #### Type of device
 A device is defined with a **search target** as defined by the SSDP protocol. You need to tell the DeviceDiscovery controller which **search target** it needs to discover.  Once a device is discovered, this device description is sent to the application using the `Device` object.
@@ -56,12 +53,12 @@ A device is defined with a **search target** as defined by the SSDP protocol. Yo
 The sample code below starts a discovery process for devices that match the **search target** as defined in the **Reference driver**.
 
 ```
-// Your class needs to conform to the DeviceDiscoveryProtocol protocol
-class MainVC: UIViewController, DeviceDiscoveryProtocol {
+// Your class needs to conform to the DeviceDiscoveryDelegate protocol
+class MainVC: UIViewController, DeviceDiscoveryDelegate {
 
 // Initialize a DeviceDiscovery object
 	let referenceST = ReferenceDriver.searchTarget
-    deviceDiscovery = DeviceDiscovery.init(for: self, forTargets: [referenceST])
+    deviceDiscovery = DeviceDiscovery(for: self, forTargets: [referenceST])
         
 // Start the discovery process
     guard deviceDiscovery.start() else {
@@ -72,7 +69,7 @@ class MainVC: UIViewController, DeviceDiscoveryProtocol {
 }
 ```
 
-After scanning begins, cast applications will be notified when devices are discovered or go offline thanks to the `DeviceDiscoveryProtocol` protocol.
+After scanning begins, cast applications will be notified when devices are discovered or go offline thanks to the `DeviceDiscoveryDelegate` protocol.
 
 ```
 func onDeviceAdded(from deviceDiscovery: DeviceDiscovery, forDevice device: Device) {
@@ -91,7 +88,7 @@ Once the user has selected a device, you can connect to it. Start by creating a 
 ```    
 
 // Your class needs to conform to the DeviceManagerProtocol protocol
-class MainVC: UIViewController, DeviceDiscoveryProtocol, DeviceManagerProtocol {
+class MainVC: UIViewController, DeviceDiscoveryDelegate, DeviceManagerDelegate {
 	let deviceMgr: DeviceManager
 	let selectedDevice: Device
 	let appController: ApplicationController 
@@ -106,10 +103,11 @@ class MainVC: UIViewController, DeviceDiscoveryProtocol, DeviceManagerProtocol {
 
 		
 // Create a device manager for the selectedDevice
-	deviceMgr = DeviceManager (from: self, with: selectedDevice, withCertificateInfo: nil)
+	deviceMgr = DeviceManager(with: selectedDevice, withCertificateInfo: nil)
+	deviceMgr.delegate = self
 
 // Get an application controller for the web application defined in the simulator
-	deviceMgr.getApplicationController(
+	deviceMgr.applicationController(
 				for: applicationName,
 				onSuccess: {response in 
        				self.appController = response
@@ -122,11 +120,7 @@ class MainVC: UIViewController, DeviceDiscoveryProtocol, DeviceManagerProtocol {
 
 ## Launch application
 
-We now have an **applicationController** for the web application available on the device. The next step is to start this application. Note that there are cases where this web application is already running on the stick. Depending on the current application use case, you may want to simply join this application or to restart it from scratch.
-
-For the first case, use the `join()` method. For the second case, use the `start()` method. 
-
-Note:  If you decide to join a web application which is not already running on the device, the `join()` method will fail.
+We now have an **applicationController** for the web application available on the device. The next step is to start this application.
 
 Here is how to start a wab application from scratch:
 
@@ -159,7 +153,7 @@ To use a media channel you must create an instance of a `MediaController` thanks
 
 Here is how: 
 
-`mediaController = appController.getMediaController(for: self)`
+`mediaController = appController.mediaController(for: self)`
 
 After you created the mediaController, you can benfit from the default media commands such as play, pause and stop. See `MediaController` object for more details.
 
@@ -171,20 +165,20 @@ A cast application may need to send commands that are not available thru the med
 
 ``` 
 
-// This object must conform to the DataStreamable protocol
-final class CustomStream : DataStreamable {
+// This object must conform to the DataStream protocol
+final class CustomStream : DataStream {
 
-    //MARK: - DataStreamable: variable definition
+    //MARK: - DataStream: variable definition
 
 	// Set the name of the service which handles this custom channel.
 	// We set below the service available on the simulator.
     let serviceId = "org.ocast.custom" 
 
-	// The DataStreamable protocol needs this declaration here. Don't do anything else with this.
-    var messageSender: MessagerSender?
+	// The DataStream protocol needs this declaration here. Don't do anything else with this.
+    var dataSender: DataSender?
 
     
-    //MARK: - DataStreamable: methods
+    //MARK: - DataStream: methods
 
     func onMessage(data: [String:Any]){
         print("-> CustomStream class received asynchronous data: \(data)")
