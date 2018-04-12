@@ -58,7 +58,8 @@ class MainVC: UIViewController, DeviceDiscoveryDelegate {
 
 // Initialize a DeviceDiscovery object
 	let referenceST = ReferenceDriver.searchTarget
-    deviceDiscovery = DeviceDiscovery(for: self, forTargets: [referenceST])
+    deviceDiscovery = DeviceDiscovery(forTargets: [referenceST])
+    deviceDiscovery.delegate = self
         
 // Start the discovery process
     guard deviceDiscovery.start() else {
