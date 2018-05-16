@@ -1,6 +1,6 @@
 > Building an application using the Orange iOS opensource OCast SDK
 > 
-> V 1.0.0, April 2018
+> V 1.0.1, May 2018
 > 
 
 ## Introduction
